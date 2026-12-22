@@ -1,0 +1,121 @@
+"""declarative-phoenix — modular desired-state manifest package."""
+
+from __future__ import annotations
+
+from .atomic_io import (
+    atomic_write_bytes,
+    atomic_write_text,
+    atomic_write_yaml,
+    safe_read_text,
+)
+from .cli import (
+    BOLD,
+    GREEN,
+    RED,
+    RESET,
+    YELLOW,
+    build_parser,
+    cmd_apply,
+    cmd_diff,
+    cmd_status,
+    cmd_validate,
+    main,
+)
+from .config import (
+    load_manifest,
+    load_manifest_model,
+    parse_manifest,
+    save_manifest,
+    validate_manifest,
+)
+from .errors import (
+    AtomicWriteError,
+    CommandError,
+    CommandTimeoutError,
+    ManifestValidationError,
+    PhoenixError,
+    UnsafeArgumentError,
+)
+from .models import (
+    ApplyActionResult,
+    CommandResult,
+    DockerContainer,
+    EnvVar,
+    Manifest,
+    SystemdService,
+    UfwRule,
+)
+from .readers import (
+    get_live_docker_containers,
+    get_live_docker_status,
+    get_live_systemd_state,
+    get_live_ufw_rules,
+    parse_docker_inspect,
+    parse_ufw_rules,
+)
+from .reconciler import (
+    apply_docker_change,
+    apply_systemd_change,
+    apply_ufw_change,
+    check_docker_drift,
+    compute_diff,
+    is_systemd_in_sync,
+)
+from .runner import (
+    DEFAULT_TIMEOUT,
+    DOCKER_PULL_TIMEOUT,
+    SYSTEMCTL_QUERY_TIMEOUT,
+    run_command,
+)
+
+__all__ = [
+    "ApplyActionResult",
+    "AtomicWriteError",
+    "BOLD",
+    "CommandError",
+    "CommandResult",
+    "CommandTimeoutError",
+    "DEFAULT_TIMEOUT",
+    "DOCKER_PULL_TIMEOUT",
+    "DockerContainer",
+    "EnvVar",
+    "GREEN",
+    "Manifest",
+    "ManifestValidationError",
+    "PhoenixError",
+    "RED",
+    "RESET",
+    "SYSTEMCTL_QUERY_TIMEOUT",
+    "SystemdService",
+    "UfwRule",
+    "UnsafeArgumentError",
+    "YELLOW",
+    "apply_docker_change",
+    "apply_systemd_change",
+    "apply_ufw_change",
+    "atomic_write_bytes",
+    "atomic_write_text",
+    "atomic_write_yaml",
+    "build_parser",
+    "check_docker_drift",
+    "cmd_apply",
+    "cmd_diff",
+    "cmd_status",
+    "cmd_validate",
+    "compute_diff",
+    "get_live_docker_containers",
+    "get_live_docker_status",
+    "get_live_systemd_state",
+    "get_live_ufw_rules",
+    "is_systemd_in_sync",
+    "load_manifest",
+    "load_manifest_model",
+    "main",
+    "parse_docker_inspect",
+    "parse_manifest",
+    "parse_ufw_rules",
+    "run_command",
+    "safe_read_text",
+    "save_manifest",
+    "validate_manifest",
+]
